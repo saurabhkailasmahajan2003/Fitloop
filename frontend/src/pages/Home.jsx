@@ -165,7 +165,7 @@ const NewsTicker = () => {
             }
             `}
       </style>
-      <div className="overflow-hidden bg-primary text-white py-3 border-b border-primary-dark">
+      <div className="overflow-hidden bg-black text-white py-3 border-b border-gray-700">
         <div className="whitespace-nowrap w-[200%] flex animate-marquee">
           {/* Duplicate content to ensure seamless loop */}
           <span className="text-sm font-medium tracking-wider mx-8">{marqueeContent}</span>
@@ -247,7 +247,7 @@ const Home = () => {
   const goToSlide = (index) => setCurrentSlide(index);
 
   return (
-    <div className="min-h-screen bg-background font-sans text-gray-800 mt-">
+    <div className="min-h-screen bg-white font-sans text-gray-800 mt-">
       
       {/* --- HERO SECTION (Restored & Top Margin Removed) --- */}
       <div className="relative w-full bg-gray-50 overflow-hidden group">
@@ -299,7 +299,7 @@ const Home = () => {
       <NewsTicker />
 
       {/* --- STORIES SECTION (Attractive Gradient Rings) --- */}
-      <div className="py-8 bg-background border-b border-gray-100 shadow-sm">
+      <div className="py-8 bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h3 className="text-xl font-bold uppercase tracking-widest text-gray-500 mb-5">Stories By StyleTrending</h3>
           <div className="flex justify-start md:justify-center gap-6 overflow-x-auto scrollbar-hide pb-2 px-2">
@@ -309,8 +309,8 @@ const Home = () => {
                 className="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer group"
                 onClick={() => { setActiveStoryIndex(index); setIsStoryViewerOpen(true); }}
               >
-                <div className="relative p-[0px] rounded-full bg-gradient-to-tr bg-primary transition-transform duration-300">
-                  <div className="p-0.5 bg-primary rounded-full">
+                <div className="relative p-[0px] rounded-full bg-gradient-to-tr bg-black transition-transform duration-300">
+                  <div className="p-0.5 bg-black rounded-full">
                     <img src={item.image} alt={item.hashtag} className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-white" />
                   </div>
                 </div>
@@ -395,10 +395,10 @@ const Home = () => {
       </section> */}
 
       {/* --- BROWSE BY CATEGORY (Accordion - Light & Compact) --- */}
-      <section className="py-5 mb-20 bg-background">
+      <section className="py-5 mb-20 bg-white">
         <div className="max-w-7xl mx-auto px-2">
           <div className="mb-8 text-center">
-             <span className="text-accent font-bold tracking-[0.2em] -text-xl uppercase">Curated Collections</span>
+             <span className="text-amber-600 font-bold tracking-[0.2em] -text-xl uppercase">Curated Collections</span>
              <h2 className="text-3xl font-bold text-gray-600 mt-2">Shop By Category</h2>
           </div>
 
@@ -535,10 +535,10 @@ const Home = () => {
               {isLoading ? [1, 2].map(i => <SkeletonCard key={i} />) : menItems.map(p => <ProductCard key={p._id} product={p} />)}
             </div>
           </div>
-          <div className="bg-background p-6 border border-accent/20">
+          <div className="bg-pink-50 p-6 border border-pink-200">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-extrabold text-accent">For Her</h2>
-              <Link to="/women" className="text-sm font-semibold text-accent hover:text-accent-dark transition">View All</Link>
+              <h2 className="text-2xl font-extrabold text-pink-600">For Her</h2>
+              <Link to="/women" className="text-sm font-semibold text-pink-600 hover:text-pink-800 transition">View All</Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
               {isLoading ? [1, 2].map(i => <SkeletonCard key={i} />) : womenItems.map(p => <ProductCard key={p._id} product={p} />)}
@@ -605,7 +605,7 @@ const ProductSection = ({ title, subtitle, products, viewAllLink, bgColor = 'bg-
           {viewAllLink && (
             <Link
               to={viewAllLink}
-              className="hidden sm:inline-block px-6 py-2 rounded-full border border-primary font-semibold text-white bg-primary hover:bg-primary-dark hover:text-white hover:border-transparent transform"
+              className="hidden sm:inline-block px-6 py-2 rounded-full border border-gray-300 font-semibold text-white bg-gray-900 hover:bg-gray-900 hover:text-white hover:border-transparent transform"
             >
               View All
             </Link>
@@ -631,7 +631,7 @@ const ProductSection = ({ title, subtitle, products, viewAllLink, bgColor = 'bg-
         {/* Mobile View All Button (Visible only on small screens) */}
         {viewAllLink && (
           <div className="mt-8 text-center sm:hidden">
-            <Link to={viewAllLink} className="inline-block px-8 py-3 rounded-full bg-primary text-white font-semibold shadow-lg">View All</Link>
+            <Link to={viewAllLink} className="inline-block px-8 py-3 rounded-full bg-gray-900 text-white font-semibold shadow-lg">View All</Link>
           </div>
         )}
       </div>

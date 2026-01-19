@@ -119,7 +119,7 @@ const ProductQuickView = ({ product, isOpen, onClose }) => {
                           onClick={() => setSelectedSize(size)}
                           className={`px-4 py-2 border rounded-lg text-sm ${
                             selectedSize === size
-                              ? 'border-primary bg-primary text-white'
+                              ? 'border-gray-900 bg-gray-900 text-white'
                               : 'border-gray-300 hover:border-gray-400'
                           }`}
                         >
@@ -174,7 +174,7 @@ const ProductQuickView = ({ product, isOpen, onClose }) => {
                 <div className="flex gap-3">
                   <button
                     onClick={handleAddToCart}
-                    className="flex-1 bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark flex items-center justify-center gap-2"
+                    className="flex-1 bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-800 flex items-center justify-center gap-2"
                   >
                     <ShoppingCart className="w-5 h-5" />
                     Add to Cart
