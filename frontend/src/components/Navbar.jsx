@@ -161,7 +161,7 @@ const Navbar = () => {
       {/* =======================
           TOP ANNOUNCEMENT BAR
       ======================== */}
-      <div className="bg-black text-white text-[10px] md:text-xs font-bold tracking-widest text-center uppercase py-2">
+      <div className="bg-primary text-white text-[10px] md:text-xs font-bold tracking-widest text-center uppercase py-2">
         Free Shipping on Orders Over ₹1,000 - Returns within 30 Days
       </div>
 
@@ -172,8 +172,8 @@ const Navbar = () => {
         className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 border-b py-1 transform
         ${isNavHidden ? '-translate-y-full' : 'translate-y-0'}
         ${isScrolled 
-          ? 'bg-white border-gray-500 shadow-sm' 
-          : 'bg-white border-gray-400'}`}
+          ? 'bg-background border-primary/20 shadow-sm' 
+          : 'bg-background border-primary/10'}`}
       >
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-12 py-0.5">
           <div className="flex items-center justify-between h-10">
@@ -193,11 +193,11 @@ const Navbar = () => {
             <div className="hidden md:flex items-center space-x-8">
               <Link 
                 to="/"
-                className={`text-xs font-bold uppercase tracking-[0.15em] hover:text-black transition-all relative group
-                ${activeCategory === 'home' ? 'text-black' : 'text-gray-500'}`}
+                className={`text-xs font-bold uppercase tracking-[0.15em] hover:text-primary transition-all relative group
+                ${activeCategory === 'home' ? 'text-primary' : 'text-gray-600'}`}
               >
                 Home
-                <span className={`absolute -bottom-2 left-1/2 w-0 h-0.5 bg-black transition-all duration-300 -translate-x-1/2 group-hover:w-full ${activeCategory === 'home' ? 'w-full' : ''}`}></span>
+                <span className={`absolute -bottom-2 left-1/2 w-0 h-0.5 bg-primary transition-all duration-300 -translate-x-1/2 group-hover:w-full ${activeCategory === 'home' ? 'w-full' : ''}`}></span>
               </Link>
 
               {NAV_LINKS.map((link) => (
@@ -205,10 +205,10 @@ const Navbar = () => {
                     <Link 
                       to={link.path}
                       className={`text-xs font-bold uppercase tracking-[0.15em] transition-colors relative
-                      ${activeCategory === link.id ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+                      ${activeCategory === link.id ? 'text-primary' : 'text-gray-600 hover:text-primary'}`}
                     >
                       {link.label}
-                      <span className={`absolute -bottom-2 left-1/2 w-0 h-0.5 bg-black transition-all duration-300 -translate-x-1/2 group-hover:w-full ${activeCategory === link.id ? 'w-full' : ''}`}></span>
+                      <span className={`absolute -bottom-2 left-1/2 w-0 h-0.5 bg-primary transition-all duration-300 -translate-x-1/2 group-hover:w-full ${activeCategory === link.id ? 'w-full' : ''}`}></span>
                     </Link>
                     
                     {/* Refined Dropdown */}
@@ -242,9 +242,9 @@ const Navbar = () => {
                  </div>
               ))}
               
-              <Link to="/sale" className="text-xs font-bold text-red-600 uppercase tracking-[0.15em] hover:text-red-700 relative group">
+              <Link to="/sale" className="text-xs font-bold text-accent uppercase tracking-[0.15em] hover:text-accent-dark relative group">
                 Sale
-                <span className="absolute -bottom-2 left-1/2 w-0 h-0.5 bg-red-600 transition-all duration-300 -translate-x-1/2 group-hover:w-full"></span>
+                <span className="absolute -bottom-2 left-1/2 w-0 h-0.5 bg-accent transition-all duration-300 -translate-x-1/2 group-hover:w-full"></span>
               </Link>
             </div>
 
@@ -290,7 +290,7 @@ const Navbar = () => {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                   </Link>
                 ) : (
-                  <Link to="/login" className="text-xs font-bold text-gray-900 uppercase tracking-wider border border-gray-300 px-4 py-2 rounded-full hover:bg-black hover:text-white transition-all">
+                  <Link to="/login" className="text-xs font-bold text-primary uppercase tracking-wider border border-primary px-4 py-2 rounded-full hover:bg-primary hover:text-white transition-all">
                     Login
                   </Link>
                 )}
@@ -300,7 +300,7 @@ const Navbar = () => {
               <Link to="/cart" className="p-2 text-gray-800 hover:bg-gray-100 rounded-full transition-colors relative">
                  <svg className="w-6 h-6 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
                  {getCartItemsCount() > 0 && (
-                   <span className="absolute top-1 right-0.5 md:top-0 md:right-0 bg-black text-white text-[10px] w-4 h-4 md:w-5 md:h-5 flex items-center justify-center rounded-full font-bold">
+                   <span className="absolute top-1 right-0.5 md:top-0 md:right-0 bg-accent text-white text-[10px] w-4 h-4 md:w-5 md:h-5 flex items-center justify-center rounded-full font-bold">
                      {getCartItemsCount()}
                    </span>
                  )}
@@ -342,7 +342,7 @@ const Navbar = () => {
       ======================== */}
       <div className="md:hidden fixed bottom-6 left-4 right-4 z-40">
         <div className="bg-white/90 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/20 p-2 flex justify-around items-center">
-           <Link to="/" className={`p-3 rounded-xl transition-all ${activeCategory === 'home' ? 'bg-black text-white shadow-lg' : 'text-gray-500'}`}>
+           <Link to="/" className={`p-3 rounded-xl transition-all ${activeCategory === 'home' ? 'bg-primary text-white shadow-lg' : 'text-gray-500'}`}>
               <svg className="w-5 h-5" fill={activeCategory === 'home' ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
            </Link>
            
@@ -394,7 +394,7 @@ const Navbar = () => {
                 <Link
                   to="/profile"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white bg-gray-900 rounded-lg shadow-sm hover:bg-gray-800 transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold text-white bg-primary rounded-lg shadow-sm hover:bg-primary-dark transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                   Profile
@@ -419,7 +419,7 @@ const Navbar = () => {
                 <Link
                   to="/signup"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex-1 py-3 text-center text-sm font-bold text-white bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors"
+                  className="flex-1 py-3 text-center text-sm font-bold text-white bg-primary rounded-lg hover:bg-primary-dark transition-colors"
                 >
                   Sign Up
                 </Link>
@@ -434,7 +434,7 @@ const Navbar = () => {
              <div className="space-y-4">
                <Link to="/" className="block text-2xl font-light tracking-tight text-gray-900" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
                <Link to="/new-arrival" className="block text-2xl font-light tracking-tight text-gray-900" onClick={() => setIsMobileMenuOpen(false)}>New Arrivals</Link>
-               <Link to="/sale" className="block text-2xl font-bold tracking-tight text-red-600" onClick={() => setIsMobileMenuOpen(false)}>Sale</Link>
+               <Link to="/sale" className="block text-2xl font-bold tracking-tight text-accent" onClick={() => setIsMobileMenuOpen(false)}>Sale</Link>
              </div>
 
              <div className="w-12 h-px bg-gray-200"></div>
@@ -481,7 +481,7 @@ const Navbar = () => {
              ) : (
                <div className="grid grid-cols-2 gap-3">
                  <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="py-3 text-center text-sm font-bold text-gray-900 bg-white border border-gray-200 rounded-lg">Login</Link>
-                 <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)} className="py-3 text-center text-sm font-bold text-white bg-black rounded-lg">Sign Up</Link>
+                 <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)} className="py-3 text-center text-sm font-bold text-white bg-primary rounded-lg">Sign Up</Link>
                </div>
              )}
            </div>

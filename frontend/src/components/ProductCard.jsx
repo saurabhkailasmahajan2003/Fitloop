@@ -117,7 +117,7 @@ const ProductCard = ({ product }) => {
 
             {/* Discount Tag */}
             {hasDiscount && (
-               <span className="absolute top-3 left-3 z-20 bg-black text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">
+               <span className="absolute top-3 left-3 z-20 bg-accent text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">
                  Sale
                </span>
             )}
@@ -185,7 +185,7 @@ const ProductCard = ({ product }) => {
                     
                     <button
                       onClick={handleAddClick}
-                      className="h-8 sm:h-10 px-3 sm:px-5 bg-black text-white rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wide transition-transform active:scale-95 flex items-center gap-1.5"
+                      className="h-8 sm:h-10 px-3 sm:px-5 bg-primary text-white rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wide transition-transform active:scale-95 flex items-center gap-1.5 hover:bg-primary-dark"
                     >
                       <span className='hidden lg:block'>Add</span>
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -202,7 +202,7 @@ const ProductCard = ({ product }) => {
                           e.stopPropagation();
                           setShowSizes(false);
                         }}
-                        className="p-1 -mr-1 text-gray-400 hover:text-gray-900"
+                        className="p-1 -mr-1 text-gray-400 hover:text-primary"
                       >
                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -224,7 +224,7 @@ const ProductCard = ({ product }) => {
                             h-8 rounded text-xs font-bold border transition-colors touch-manipulation
                             ${isAdding 
                               ? 'bg-gray-100 text-gray-300 border-gray-100'
-                              : 'border-gray-200 hover:border-black hover:bg-black hover:text-white text-gray-800 active:bg-black active:text-white'}
+                              : 'border-gray-200 hover:border-primary hover:bg-primary hover:text-white text-gray-800 active:bg-primary active:text-white'}
                           `}
                         >
                           {size}
